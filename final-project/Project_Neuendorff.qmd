@@ -1,6 +1,6 @@
 ---
-title: "Replace with your question"
-author: "Your Name"
+title: "Is Seed Dispersal Distance Associated with Seed Area?"
+author: "Adam Neuendorff"
 date: today
 format:
   html:
@@ -54,13 +54,13 @@ library(tictoc)
 ::: {.callout-note}
 ## My question
 
-Route (menu, reproduce, or my own; for the menu, which question):
+Route (menu, reproduce, or my own; for the menu, which question): my own
 
-Question, in one sentence:
+Question, in one sentence: Is there a linear relationship between seed area and seed wind dispersal distance?
 
-Prediction, written before any analysis, with a number if you can:
+Prediction, written before any analysis, with a number if you can: There is a positive linear relationship between seed area and seed wind dispersal distance because there is more surface area in contact with the wind, allowing the seed to be blown farther away.
 
-GitHub repository link:
+GitHub repository link: https://github.com/adamneue/final-project-github.git
 :::
 
 # Question
@@ -72,6 +72,8 @@ QUESTION (4 points), in one or two paragraphs:
   [@donihue2018; @donihue2019data].
 - What is one row, and what are the units of the variables you use?
 -->
+
+
 
 # Data
 
