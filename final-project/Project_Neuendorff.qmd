@@ -83,6 +83,9 @@ observed_plot <- ggplot(data = seed_disp, aes(x = area, y = disp_distance, color
   jtools::theme_nice() +
   theme(legend.position = "none")
 observed_plot
+
+ggsave(here::here("figures", "figure_1.png"), plot = observed_plot,
+       width = 8, height = 5, dpi = 300)
 ```
 
 # Measurement
@@ -160,12 +163,19 @@ The top table represents an example world; the bottom table represents the actua
 #| label: fig-worlds
 #| fig-cap: "The 95% confidence interval for slope of dispersal distance vs. area for _Chaenactis glabriuscula_ is (-4515,-726); the observed slope was -2809 cm^-1."
 
-ggplot(sd_runs |> filter(species == "CHGL"),aes(slope))+
+fig_worlds <- ggplot(sd_runs |> filter(species == "CHGL"),aes(slope))+
   geom_histogram(bins = 50, fill = "grey85") +
   jtools::theme_nice() +
   geom_vline(xintercept = -2089, color = "orchid3", linewidth = 1) +
   geom_vline(xintercept = -4515, color = "blue2",linewidth = 1,linetype = "dashed") +
   geom_vline(xintercept = -726,color = "blue2", linewidth = 1,linetype = "dashed")
+
+fig_worlds
+
+ggsave(here::here("figures", "figure_2.png"), plot = fig_worlds,
+       width = 8, height = 5, dpi = 300)
+
+
 ```
 
 There are too many histograms to put them all here–one for each species–so this is just the histogram for CHGL.
@@ -185,7 +195,7 @@ sd_runs |>
 
 As @tbl-worlds shows, every 95% confidence interval included both positive and negative slopes. Thus, my prediction of a positive correlation between seed area and seed dispersal distance cannot be supported. Moreover, only the confidence interval for CHGL did not include 0, meaning CHGL is the only seed for which we can be statistically confident that there is a relationship between seed dispersal distance and area. This is shown in @fig-worlds; the 95% confidence interval is comfortably to the left of 0. So, the relationship between seed dispersal distance and area for CHGL is negative: as area increases, dispersal distance decreases. Perhaps this is because an increase in area tends to correspond to an increase in weight, and weight certainly negatively affects dispersal distance. Examining the correlation between dispersal distance and seed weight would be a potential next step, as the dataset does include associated seed weights.
 
-One limitation of this study was the experimental method itself. The seeds were dropped by hand, so initial height and distance from the fan varied within 5 cm. While this would likely not have significantly affected the results for seeds with generally higher dispersal distances, it would have affected the results for seeds with generally lower dispersal distances. Figure 1 (@fig-data) shows a clear diversity of mean dispersal distances, with BRMA, MICA, and URLI tending to travel farther than NAAT, SACO, and CHGL. NAAT, SACO, and CHGL may have all had more impactful noise.
+One limitation of this study was the experimental method itself. The seeds were dropped by hand, so initial height and distance from the fan varied within 5 cm. While this would likely not have significantly affected the results for seeds with generally higher dispersal distances, it would have affected the results for seeds with generally lower dispersal distances. @fig-data shows a clear diversity of mean dispersal distances, with BRMA, MICA, and URLI tending to travel farther than NAAT, SACO, and CHGL. NAAT, SACO, and CHGL may have all had more impactful noise.
 
 # Code authorship
 
