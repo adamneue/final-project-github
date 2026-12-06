@@ -10,42 +10,6 @@ format:
 bibliography: references.bib
 ---
 
-```{=html}
-<!--
-HOW TO USE THIS TEMPLATE
-
-1. Fill in the box below before you analyze anything.
-2. Work through the sections in order. Each section starts with a comment
-   saying what goes there and how many points it is worth. Delete each
-   comment when you have done what it asks.
-3. Restart R and Render often.
-
-YOUR DATA ARE ALREADY IN THE data/ FOLDER. You do not need to download
-anything for a menu question.
-
-  Menu question            File(s) in data/
-  Hurricane lizards        lizards.csv
-  Darwin's finches         finch_beaks_1975.csv and finch_beaks_2012.csv
-  Birds and city lights    bird_collisions.csv and mp_light.csv
-  Fiddler crabs            pie_crab.csv
-  Sugar maples             hbr_maples.csv
-  Lake ice                 ntl_icecover.csv and ntl_airtemp.csv
-
-data/README.md explains every column and its units. references.bib already
-has the papers and datasets for all six questions; cite them with [@key].
-Bringing your own data? Put the file in data/ and describe it in
-data/README.md.
-
-Two parts are graded on the project as a whole:
-Report (4 points): renders after Restart R, refers to figures and the table
-with @fig- and @tbl-, cites at least two sources, and has renv.lock.
-GitHub (4 points): a repository with a README, a .gitignore, and at least
-one pushed commit; put the link in the box below.
-
-The template contains no analysis code: every function and figure is yours.
--->
-```
-
 ```{r}
 #| label: setup
 #| message: false
@@ -67,55 +31,44 @@ GitHub repository link: https://github.com/adamneue/final-project-github.git
 
 # Question
 
-```{=html}
-<!--
-QUESTION (4 points), in one or two paragraphs:
-- Why would a biologist want to know the answer?
-- Where do the data come from? Cite the paper and the data, for example
-  [@donihue2018; @donihue2019data].
-- What is one row, and what are the units of the variables you use?
--->
-```
+Seed dispersal is one of the most important periods of a plant's life, as it is the one time that the plant can "choose" its location before being stuck in one place for the rest of its life (@beckman2023). The ensuing evolutionary pressure has theoretically resulted in a great diversity of strategies to optimize a plant's dispersal distance which would provide a window into adaptation as a process. Moreover, seed dispersal is an especially important process to study currently because climate change is shifting the viable ranges for plants, and plants' ability to survive the "new normal" is dependent on their ability to disperse away from no-longer-viable regions to newly-viable regions. Data on seed dispersal could even inform assisted migration efforts (@mclachlan2007) to "rescue" endangered plants.
 
-Seed dispersal is one of the most important periods of a plant's life, as it is the one time that the plant can "choose" its location before being stuck in one place for the rest of its life (@beckman2023). The ensuing evolutionary pressure has theoretically resulted in a great diversity of strategies to optimize a plant's dispersal distance which would provide a window into adaptation as a process.
+Morphological parameters are one way for plants to adapt to maximize dispersal; seed surface area is one such parameter which a biologist could examine. This paper uses data from @neuendorff2026, representing an experiment that I conducted in my Ecology and Evolutionary Biology 161L class, a plant ecology laboratory, in fall 2026 at UCLA. In @neuendorff2026data, one row represents one seed. Each column has a different characteristic of the seed, but this paper is only concerned with seed species, seed area (in cm\^2), and seed dispersal distance (in cm). All seeds are taken from the Sedgwick Reserve in Santa Barbara, California. Area was determined using scans of the seeds input to ImageJ; dispersal distance was determined by dropping seeds from set distance in front of a fan and measuring how far they flew upon landing.
 
-Moreover, seed dispersal is an especially important process to study currently because climate change is shifting the viable ranges for plants, and plants' ability to survive the "new normal" is dependent on their ability to disperse away from no-longer-viable regions to newly-viable regions. Data on seed dispersal could even inform assisted migration efforts (\@mclachlan2007) to "rescue" endangered plants.
+These are the species name abbreviations used throughout the paper. All are small plants.
 
-Morphological parameters are one way for plants to adapt to maximize dispersal; seed surface area is one such parameter which a biologist could examine. This paper uses data from @neuendorff2026, representing an experiment that I conducted in my Ecology and Evolutionary Biology 161L class, a plant ecology laboratory, in fall 2026 at UCLA.
+BRMA - *Bromus madritensis*
 
-In @neuendorff2026data, one row represents one seed. Each column has a different characteristic of the seed, but this paper is only concerned with seed species, seed area (in cm\^2), and seed dispersal distance (in cm). All seeds are taken from the Sedgwick Reserve in Santa Barbara, California. Area was determined using scans of the seeds input to ImageJ; dispersal distance was determined by dropping seeds from set distance in front of a fan and measuring how far they flew upon landing.
+CHGL - *Chaenactis glabriuscula*
+
+CLPU - *Clarkia purpurea*
+
+FEMI - *Festuca microstachys*
+
+MICA - *Micropus californicus*
+
+NAAT - *Navarretia atractyloides*
+
+PLER - *Plantago erecta*
+
+SACO - *Salvia columbariae*
+
+URLI - *Uropappus lindleyi*
 
 # Data
 
-```{=html}
-<!--
-DATA (4 points): read your file(s) from data/ with a relative path, check for
-missing values (say what you do with them and why), and build your analysis
-table with the tidyverse.
--->
-```
-
 ```{r}
 #| label: data
-# Example for the hurricane lizards; use your own file name(s):
-# lizards <- read_csv("data/lizards.csv")
 seed_disp <- read_csv("data/seed_disp.csv")
-#To identify and remove missing values, I am using drop_na. I already know that seed_disp.csv uses NA for missing values because I made it. I remove these NA values because they aren't usable, and they'd skew the data if they were represented as 0. 
 seed_disp <- seed_disp |> select(species, disp_distance, area) |> drop_na(disp_distance) |> drop_na(area) 
 seed_disp
 ```
 
-```{=html}
-<!--
-FIGURES (4 points, shared with Figure 2 below): Figure 1 shows the data behind
-your question. Axis labels with units, a caption, and colors that work for
-color-blind readers. Refer to it in the text as @fig-data.
--->
-```
+To identify and remove missing values, I used drop_na. I already know that seed_disp.csv uses NA for missing values because I made that spreadsheet. I removed these NA values because, if they were incorporated in the data as zeroes, they would skew the statistics, seeing as they are not really zeroes but actually missing values.
 
 ```{r}
 #| label: fig-data
-#| fig-cap: "Different seeds show different directions of assocation between area and dispersal distance"
+#| fig-cap: "Different seeds show different directions of assocation between area and dispersal distance. BRMA, NAAT, and CHGL each show negative relationships, while SACO, MICA, and URLI each show positive relationships."
 #| fig-width: 8
 #| fig-height: 5
 #| warning: false
@@ -134,39 +87,18 @@ observed_plot
 
 # Measurement
 
-```{=html}
-<!--
-MEASUREMENT (6 points):
-1. Choose the statistic that answers your question. For example, measure()
-   could take all the seedlings of one species and return the difference in
-   mean height between sun and shade. If you use a model, choose one named
-   coefficient to extract. Comment your function with its input and output.
-2. In the hand check below, show a few example rows and work out the expected
-   value. Run your function on those rows and show what it returned. For a
-   model, fit one small example in R, read the chosen coefficient's estimate
-   from the summary yourself, and compare it with what your function extracts
-   from that same fit. For a fixed effect in a mixed model, use the fixed-effects
-   table.
-3. Nest your real data by group (at least two groups). Use map_vec() to get
-   one observed value per group. If fitting models, you can first fit one per
-   group with map(), then use map_vec() to extract the chosen coefficient.
-4. In one or two sentences below, say why you chose this number and how it
-   answers your question.
--->
-```
-
-Why this number:
+Why this number: I chose to extract the slope of the linear regression for each seed. The slope gives the direction of the relationship between seed area and dispersal distance, and I want to know whether the direction of the relationship is positive. Moreover, I can calculate the confidence interval of the slope, which will provide the statistic for interpreting the slope value itself.
 
 ```{r}
 #| label: measure
 
 get_lm <- function(data) {model <- lm(disp_distance ~ area, data = data)}
+#function to get the linear regression model
 
 calculate_slope <- function(data) {
   model <- lm(disp_distance ~ area, data = data)
   coef(model)[["area"]]}
-#the inputs of this function are area as the independent variable and dispersal distance as the dependent variable; the output is the coefficient of area for the linear regression model, i.e., the slope. 
-
+#function to get the slope of the linear regression model. The inputs of this function are area as the independent variable and dispersal distance as the dependent variable; the output is the coefficient of area for the linear regression model, i.e., the slope. 
 ```
 
 My hand check (how I got the expected value and how it compares with my function's output):
@@ -177,37 +109,21 @@ My hand check (how I got the expected value and how it compares with my function
 hand_check_table <- seed_disp |> filter(species == "SACO") |> select(-species)
 lm(disp_distance ~ area, data = hand_check_table)
 
-#The coefficient of area, i.e., the slope is 1347.50, which matches my function's value for the slope of SACO's linear regerssion as 1347.4987. 
+seed_disp |> filter(species == "SACO") |> calculate_slope()
 ```
+
+The direct use of the lm function with hand_check_table, the subset of the data from seed_disp corresponding to SACO seeds, produces a coefficient of 1347.50. This matches my function's value for the slope of SACO's linear regression at 1347.499.
 
 ```{r}
 #| label: observed
 seed_disp |> group_by(species) |> nest() |> mutate(LR = map(data, get_lm)) |>  mutate(slope = map_vec(data, calculate_slope))
-
-#I chose to extract the slope of the linear regression because it tells both if there is a relationship between seed area and dispersal distance and because it tells if the relationship is positive or negative. Moreover, I can calculate the confidence interval with slope.
-
 ```
+
+This is the table of species with slopes for dispersal distance vs. seed area.
 
 # Possible worlds
 
-```{=html}
-<!--
-POSSIBLE WORLDS (10 points):
-1. Before any code, write two or three sentences below: how you build your
-   worlds and why. Are you asking "how much could my number move?"
-   (bootstrap, which gives an interval) or "could chance alone produce it?"
-   (shuffle, which gives a p-value)? What do you resample or shuffle, and
-   within which groups, so the worlds match how the data were collected?
-2. Write make_world(), plan the runs with expand_grid() (at least 100),
-   call set.seed() once before the batch, build the worlds with map(), and
-   measure them with map_vec().
-3. Put tic() before the simulation and toc() after it, and report the total
-   time.
-4. Show one world next to the real data before you trust them all.
--->
-```
-
-How I build my worlds, and why: #I bootstrapped the data creating 100 random samples of 25 seeds from only the data points for each species but with the possibility of selecting some seeds more than once. I did this because I wanted to find the confidence interval for my slope estimates. Also, shuffling the data is very difficult to code in R, as slice_sample takes entire rows, whereas shuffling requires that values in one column be shuffled while values in the other column stay the same.
+How I build my worlds, and why: I bootstrapped the data. I resampled (with replacement) from the 25 seeds for each species 1000 times, creating 1000 possible worlds for each species. I calculated the linear regression for each sample. I used this bootstrapping method because it gives a 95% confidence interval, which will show whether the range of likely values includes only positive values (in which case, I could have high confidence that the slope is positive). Also, shuffling the data would require separating the disp_distance values from the area values for the calculation of linear regressions in possible worlds, but the function slice_sample shuffles rows and so keeps individual seeds' disp_distance and area values together. Bootstrapping does not require separating disp_distance values from area values for individual seeds, as it resamples around the seeds themselves, so it can use slice_sample for calculating linear regression slopes.
 
 ```{r}
 #| label: worlds
@@ -234,18 +150,15 @@ example_world  <- seed_disp_nested |>
     mutate(slope = map_vec(sample, calculate_slope))
 example_world
 
+seed_disp |> group_by(species) |> nest() |> mutate(LR = map(data, get_lm)) |>  mutate(slope = map_vec(data, calculate_slope))
+
 ```
 
-```{=html}
-<!--
-Figure 2: the simulated numbers with your observed number marked. Refer to it
-as @fig-worlds.
--->
-```
+The top table represents an example world; the bottom table represents the actual data.
 
 ```{r}
 #| label: fig-worlds
-#| fig-cap: "The 95% confidence interval for slope of dispersal distance vs. area for _Uropappus lindleyi_ is (-87.73,2467); the observed slope was 1347 cm^-1."
+#| fig-cap: "The 95% confidence interval for slope of dispersal distance vs. area for _Chaenactis glabriuscula_ is (-4515,-726); the observed slope was -2809 cm^-1."
 
 ggplot(sd_runs |> filter(species == "CHGL"),aes(slope))+
   geom_histogram(bins = 50, fill = "grey85") +
@@ -253,27 +166,11 @@ ggplot(sd_runs |> filter(species == "CHGL"),aes(slope))+
   geom_vline(xintercept = -2089, color = "orchid3", linewidth = 1) +
   geom_vline(xintercept = -4515, color = "blue2",linewidth = 1,linetype = "dashed") +
   geom_vline(xintercept = -726,color = "blue2", linewidth = 1,linetype = "dashed")
-
-#There are too many graphs to put all of them here, so this is just one example. 
 ```
+
+There are too many histograms to put them all here–one for each species–so this is just the histogram for CHGL.
 
 # Answer
-
-```{=html}
-<!--
-ANSWER (4 points):
-- The answer to your question, with numbers from your possible worlds
-  (summarize them in a table, @tbl-worlds).
-- Your interpretation: what does it mean, and how does it compare with your
-  prediction?
-- One limitation and one next step.
-At least 500 words for the whole report, and at least two figures.
-
-As @tbl-worlds shows, every 95% confidence interval included both positive and negative slopes, contradicting my prediction. Moreover, only the confidence interval for CHGL did not include 0, meaning CHGL is the only seed for which we can be relatively certain that there is a relationship between seed dispersal distance and area, and that relationship is negative: as area increases, dispersal distance decreases. Perhaps this is because an increase in area tends to correspond to an increase in weight, and weight certainly negatively affects dispersal distance. In fact, examining this correlation would be a potential next step, as the dataset does include associated seed weights.
-
-One limitation of this study was the experimental method itself. The seeds were dropped by hand, so initial position varied; while this may not have affected the seeds with generally higher dispersal distances, it would have affected the results for seeds with generally lower dispersal distances. Figure 1 (@fig-data) shows a clear diversity of mean dispersal distanced, with BRMA, MICA, and URLI tending to travel farther than NAAT, SACO, and CHGL. 
--->
-```
 
 ```{r}
 #| label: tbl-worlds
@@ -286,9 +183,13 @@ sd_runs |>
     )
 ```
 
+As @tbl-worlds shows, every 95% confidence interval included both positive and negative slopes. Thus, my prediction of a positive correlation between seed area and seed dispersal distance cannot be supported. Moreover, only the confidence interval for CHGL did not include 0, meaning CHGL is the only seed for which we can be statistically confident that there is a relationship between seed dispersal distance and area. This is shown in @fig-worlds; the 95% confidence interval is comfortably to the left of 0. So, the relationship between seed dispersal distance and area for CHGL is negative: as area increases, dispersal distance decreases. Perhaps this is because an increase in area tends to correspond to an increase in weight, and weight certainly negatively affects dispersal distance. Examining the correlation between dispersal distance and seed weight would be a potential next step, as the dataset does include associated seed weights.
+
+One limitation of this study was the experimental method itself. The seeds were dropped by hand, so initial height and distance from the fan varied within 5 cm. While this would likely not have significantly affected the results for seeds with generally higher dispersal distances, it would have affected the results for seeds with generally lower dispersal distances. Figure 1 (@fig-data) shows a clear diversity of mean dispersal distances, with BRMA, MICA, and URLI tending to travel farther than NAAT, SACO, and CHGL. NAAT, SACO, and CHGL may have all had more impactful noise.
+
 # Code authorship
 
-All code in this report is my own. I did not use AI for any part of this project. <!-- Name anyone who helped. -->
+All code in this report is my own. I did not use AI for any part of this project.
 
 # References
 
