@@ -197,15 +197,19 @@ How I build my worlds, and why:
 
 ```{r}
 #| label: worlds
+library(tictoc)
 seed_disp_nested <- seed_disp |> group_by(species) |> nest() |> ungroup()
 
+make_world <- function(x) {slice_sample(x, prop = 1, replace = TRUE)}
+
 set.seed(26)
+
+tic("Bootstrapping for slope")
 sd_runs <- seed_disp_nested |>
-    expand_grid(randomization = 1:100) |>
-    mutate(sample = map(data, function(d) {
-        slice_sample(d, prop = 1, replace = TRUE)
-    })) |>
+    expand_grid(randomization = 1:1000) |>
+    mutate(sample = map(data, make_world)) |>
     mutate(slope = map_vec(sample, calculate_slope))
+toc()
 
 sd_runs |>
     group_by(species) |>
@@ -217,6 +221,10 @@ sd_runs |>
 
 ```{r}
 #| label: one-world
+example_world  <- seed_disp_nested |>
+    mutate(sample = map(data, make_world)) |>
+    mutate(slope = map_vec(sample, calculate_slope))
+example_world
 
 ```
 
@@ -227,8 +235,16 @@ as @fig-worlds.
 
 ```{r}
 #| label: fig-worlds
-#| fig-cap: "Replace with a caption that says what the figure shows."
+#| fig-cap: "The 95% confidence interval for slope of dispersal distance vs. area for Salvia columbariae is (-87.73,2467); the observed slope was 1347."
 
+ggplot(sd_runs |> filter(species == "SACO"),aes(slope))+
+  geom_histogram(bins = 50, fill = "grey85") +
+  jtools::theme_nice() +
+  geom_vline(xintercept = 1350, color = "orchid3", linewidth = 1) +
+  geom_vline(xintercept = -88, color = "blue2",linewidth = 1,linetype = "dashed") +
+  geom_vline(xintercept = 2467,color = "blue2", linewidth = 1,linetype = "dashed")
+
+#There are too many graphs to put all of them here, so this is just one example. 
 ```
 
 # Answer
@@ -241,6 +257,8 @@ ANSWER (4 points):
   prediction?
 - One limitation and one next step.
 At least 500 words for the whole report, and at least two figures.
+
+The confidence intervals which did not involve 
 -->
 
 ```{r}
