@@ -1,5 +1,5 @@
 ---
-title: "How precisely does seed area predict seed dispersal distance?"
+title: "Does seed area positively correlate with wind dispersal distance across multiple plant species?"
 author: "Adam Neuendorff"
 date: today
 format:
@@ -10,6 +10,7 @@ format:
 bibliography: references.bib
 ---
 
+```{=html}
 <!--
 HOW TO USE THIS TEMPLATE
 
@@ -43,6 +44,7 @@ one pushed commit; put the link in the box below.
 
 The template contains no analysis code: every function and figure is yours.
 -->
+```
 
 ```{r}
 #| label: setup
@@ -51,20 +53,21 @@ library(tidyverse)
 library(tictoc)
 ```
 
-::: {.callout-note}
+::: callout-note
 ## My question
 
-Route (menu, reproduce, or my own; for the menu, which question): my own
+Route (menu, reproduce, or my own; for the menu, which question): my own data
 
-Question, in one sentence: How precisely does seed area predict seed dispersal distance?
+Question, in one sentence: Does seed area positively correlate with wind dispersal distance across multiple plant species?
 
-Prediction, written before any analysis, with a number if you can: The confidence intervals for the slope of the relationship between seed area and seed wind dispersal distance for each seed include only positive values because there is more surface area in contact with the wind, allowing the seed to be blown farther away. 
+Prediction, written before any analysis, with a number if you can: The 95% confidence intervals for the slope of the relationship between seed area and seed wind dispersal distance for each seed will include only positive values because, the more surface area a seed has, the more surface area there is in contact with the wind, allowing the seed to be blown farther away and so resulting in a positive relationship.
 
 GitHub repository link: https://github.com/adamneue/final-project-github.git
 :::
 
 # Question
 
+```{=html}
 <!--
 QUESTION (4 points), in one or two paragraphs:
 - Why would a biologist want to know the answer?
@@ -72,19 +75,25 @@ QUESTION (4 points), in one or two paragraphs:
   [@donihue2018; @donihue2019data].
 - What is one row, and what are the units of the variables you use?
 -->
+```
 
-Seed dispersal is one of the most important moment's in a plant's life, as it is the one time that the plant can "choose" its location before being stuck in one palce for the rest of its life (@Beckman2023). Consequently, a lot of adaptive investment goes into optimizing a plant's dispersal distance. Moreover, seed dispersal is an especially important process to study now because climate change is shifting the viable ranges for plants, and plants' ability to survive is dependent on their being able to disperse away from no-longer-viable regions to newly-viable regions.
+Seed dispersal is one of the most important periods of a plant's life, as it is the one time that the plant can "choose" its location before being stuck in one place for the rest of its life (@beckman2023). The ensuing evolutionary pressure has theoretically resulted in a great diversity of strategies to optimize a plant's dispersal distance which would provide a window into adaptation as a process.
 
-A seed's morphological parameters, such as area, are what interact with wind; consequently, a biologist would want to see how this morphological trait affects seed dispersal distance. This paper uses data (@neuendorff2026) from an experiment that the author conducted in his Ecology and Evolutionary Biology 161L class, a plant ecology laboratory, in fall 2026 at UCLA. One row represents one seed. Each column has a different characteristic of the seed, but this paper is only concerned with seed species, seed area (in cm^2), and seed dispersal distance (in cm). Area was determined using scans of the seeds input to ImageJ; dispersal distance was determined by dropping seeds from set distance in front of a fan and measuring how far they flew before landing. 
+Moreover, seed dispersal is an especially important process to study currently because climate change is shifting the viable ranges for plants, and plants' ability to survive the "new normal" is dependent on their ability to disperse away from no-longer-viable regions to newly-viable regions. Data on seed dispersal could even inform assisted migration efforts (\@mclachlan2007) to "rescue" endangered plants.
 
+Morphological parameters are one way for plants to adapt to maximize dispersal; seed surface area is one such parameter which a biologist could examine. This paper uses data from @neuendorff2026, representing an experiment that I conducted in my Ecology and Evolutionary Biology 161L class, a plant ecology laboratory, in fall 2026 at UCLA.
+
+In @neuendorff2026data, one row represents one seed. Each column has a different characteristic of the seed, but this paper is only concerned with seed species, seed area (in cm\^2), and seed dispersal distance (in cm). All seeds are taken from the Sedgwick Reserve in Santa Barbara, California. Area was determined using scans of the seeds input to ImageJ; dispersal distance was determined by dropping seeds from set distance in front of a fan and measuring how far they flew upon landing.
 
 # Data
 
+```{=html}
 <!--
 DATA (4 points): read your file(s) from data/ with a relative path, check for
 missing values (say what you do with them and why), and build your analysis
 table with the tidyverse.
 -->
+```
 
 ```{r}
 #| label: data
@@ -96,11 +105,13 @@ seed_disp <- seed_disp |> select(species, disp_distance, area) |> drop_na(disp_d
 seed_disp
 ```
 
+```{=html}
 <!--
 FIGURES (4 points, shared with Figure 2 below): Figure 1 shows the data behind
 your question. Axis labels with units, a caption, and colors that work for
 color-blind readers. Refer to it in the text as @fig-data.
 -->
+```
 
 ```{r}
 #| label: fig-data
@@ -123,6 +134,7 @@ observed_plot
 
 # Measurement
 
+```{=html}
 <!--
 MEASUREMENT (6 points):
 1. Choose the statistic that answers your question. For example, measure()
@@ -141,6 +153,7 @@ MEASUREMENT (6 points):
 4. In one or two sentences below, say why you chose this number and how it
    answers your question.
 -->
+```
 
 Why this number:
 
@@ -177,6 +190,7 @@ seed_disp |> group_by(species) |> nest() |> mutate(LR = map(data, get_lm)) |>  m
 
 # Possible worlds
 
+```{=html}
 <!--
 POSSIBLE WORLDS (10 points):
 1. Before any code, write two or three sentences below: how you build your
@@ -191,9 +205,9 @@ POSSIBLE WORLDS (10 points):
    time.
 4. Show one world next to the real data before you trust them all.
 -->
+```
 
-How I build my worlds, and why:
-#I bootstrapped the data creating 100 random samples of 25 seeds from only the data points for each species but with the possibility of selecting some seeds more than once. I did this because I wanted to find the confidence interval for my slope estimates. Also, shuffling the data is very difficult to code in R, as slice_sample takes entire rows, whereas shuffling requires that values in one column be shuffled while values in the other column stay the same.
+How I build my worlds, and why: #I bootstrapped the data creating 100 random samples of 25 seeds from only the data points for each species but with the possibility of selecting some seeds more than once. I did this because I wanted to find the confidence interval for my slope estimates. Also, shuffling the data is very difficult to code in R, as slice_sample takes entire rows, whereas shuffling requires that values in one column be shuffled while values in the other column stay the same.
 
 ```{r}
 #| label: worlds
@@ -211,12 +225,6 @@ sd_runs <- seed_disp_nested |>
     mutate(slope = map_vec(sample, calculate_slope))
 toc()
 
-sd_runs |>
-    group_by(species) |>
-    summarise(
-        lower = quantile(slope, 0.025),
-        upper = quantile(slope, 0.975)
-    )
 ```
 
 ```{r}
@@ -228,27 +236,30 @@ example_world
 
 ```
 
+```{=html}
 <!--
 Figure 2: the simulated numbers with your observed number marked. Refer to it
 as @fig-worlds.
 -->
+```
 
 ```{r}
 #| label: fig-worlds
-#| fig-cap: "The 95% confidence interval for slope of dispersal distance vs. area for Salvia columbariae is (-87.73,2467); the observed slope was 1347."
+#| fig-cap: "The 95% confidence interval for slope of dispersal distance vs. area for _Uropappus lindleyi_ is (-87.73,2467); the observed slope was 1347 cm^-1."
 
-ggplot(sd_runs |> filter(species == "SACO"),aes(slope))+
+ggplot(sd_runs |> filter(species == "CHGL"),aes(slope))+
   geom_histogram(bins = 50, fill = "grey85") +
   jtools::theme_nice() +
-  geom_vline(xintercept = 1350, color = "orchid3", linewidth = 1) +
-  geom_vline(xintercept = -88, color = "blue2",linewidth = 1,linetype = "dashed") +
-  geom_vline(xintercept = 2467,color = "blue2", linewidth = 1,linetype = "dashed")
+  geom_vline(xintercept = -2089, color = "orchid3", linewidth = 1) +
+  geom_vline(xintercept = -4515, color = "blue2",linewidth = 1,linetype = "dashed") +
+  geom_vline(xintercept = -726,color = "blue2", linewidth = 1,linetype = "dashed")
 
 #There are too many graphs to put all of them here, so this is just one example. 
 ```
 
 # Answer
 
+```{=html}
 <!--
 ANSWER (4 points):
 - The answer to your question, with numbers from your possible worlds
@@ -258,13 +269,21 @@ ANSWER (4 points):
 - One limitation and one next step.
 At least 500 words for the whole report, and at least two figures.
 
-The confidence intervals which did not involve 
+As @tbl-worlds shows, every 95% confidence interval included both positive and negative slopes, contradicting my prediction. Moreover, only the confidence interval for CHGL did not include 0, meaning CHGL is the only seed for which we can be relatively certain that there is a relationship between seed dispersal distance and area, and that relationship is negative: as area increases, dispersal distance decreases. Perhaps this is because an increase in area tends to correspond to an increase in weight, and weight certainly negatively affects dispersal distance. In fact, examining this correlation would be a potential next step, as the dataset does include associated seed weights.
+
+One limitation of this study was the experimental method itself. The seeds were dropped by hand, so initial position varied; while this may not have affected the seeds with generally higher dispersal distances, it would have affected the results for seeds with generally lower dispersal distances. Figure 1 (@fig-data) shows a clear diversity of mean dispersal distanced, with BRMA, MICA, and URLI tending to travel farther than NAAT, SACO, and CHGL. 
 -->
+```
 
 ```{r}
 #| label: tbl-worlds
-#| tbl-cap: "Replace with a caption for your results table."
-
+#| tbl-cap: "The confidence intervals include both positive and negative slopes, and only CHGL does not include 0."
+sd_runs |>
+    group_by(species) |>
+    summarise(
+        lower = quantile(slope, 0.025),
+        upper = quantile(slope, 0.975)
+    )
 ```
 
 # Code authorship
