@@ -1,5 +1,5 @@
 ---
-title: "Is Seed Dispersal Distance Associated with Seed Area?"
+title: "How precisely does seed area predict seed dispersal distance?"
 author: "Adam Neuendorff"
 date: today
 format:
@@ -56,9 +56,9 @@ library(tictoc)
 
 Route (menu, reproduce, or my own; for the menu, which question): my own
 
-Question, in one sentence: Is there a linear relationship between seed area and seed wind dispersal distance?
+Question, in one sentence: How precisely does seed area predict seed dispersal distance?
 
-Prediction, written before any analysis, with a number if you can: There is a positive linear relationship between seed area and seed wind dispersal distance because there is more surface area in contact with the wind, allowing the seed to be blown farther away.
+Prediction, written before any analysis, with a number if you can: The confidence intervals for the slope of the relationship between seed area and seed wind dispersal distance for each seed include only positive values because there is more surface area in contact with the wind, allowing the seed to be blown farther away. 
 
 GitHub repository link: https://github.com/adamneue/final-project-github.git
 :::
@@ -147,6 +147,13 @@ Why this number:
 ```{r}
 #| label: measure
 
+get_lm <- function(data) {model <- lm(disp_distance ~ area, data = data)}
+
+calculate_slope <- function(data) {
+  model <- lm(disp_distance ~ area, data = data)
+  coef(model)[["area"]]}
+#the inputs of this function are area as the independent variable and dispersal distance as the dependent variable; the output is the coefficient of area for the linear regression model, i.e., the slope. 
+
 ```
 
 My hand check (how I got the expected value and how it compares with my function's output):
@@ -154,10 +161,17 @@ My hand check (how I got the expected value and how it compares with my function
 ```{r}
 #| label: measure-check
 
+hand_check_table <- seed_disp |> filter(species == "SACO") |> select(-species)
+lm(disp_distance ~ area, data = hand_check_table)
+
+#The coefficient of area, i.e., the slope is 1347.50, which matches my function's value for the slope of SACO's linear regerssion as 1347.4987. 
 ```
 
 ```{r}
 #| label: observed
+seed_disp |> group_by(species) |> nest() |> mutate(LR = map(data, get_lm)) |>  mutate(slope = map_vec(data, calculate_slope))
+
+#I chose to extract the slope of the linear regression because it tells both if there is a relationship between seed area and dispersal distance and because it tells if the relationship is positive or negative. Moreover, I can calculate the confidence interval with slope.
 
 ```
 
@@ -179,10 +193,26 @@ POSSIBLE WORLDS (10 points):
 -->
 
 How I build my worlds, and why:
+#I bootstrapped the data creating 100 random samples of 25 seeds from only the data points for each species but with the possibility of selecting some seeds more than once. I did this because I wanted to find the confidence interval for my slope estimates. Also, shuffling the data is very difficult to code in R, as slice_sample takes entire rows, whereas shuffling requires that values in one column be shuffled while values in the other column stay the same.
 
 ```{r}
 #| label: worlds
+seed_disp_nested <- seed_disp |> group_by(species) |> nest() |> ungroup()
 
+set.seed(26)
+sd_runs <- seed_disp_nested |>
+    expand_grid(randomization = 1:100) |>
+    mutate(sample = map(data, function(d) {
+        slice_sample(d, prop = 1, replace = TRUE)
+    })) |>
+    mutate(slope = map_vec(sample, calculate_slope))
+
+sd_runs |>
+    group_by(species) |>
+    summarise(
+        lower = quantile(slope, 0.025),
+        upper = quantile(slope, 0.975)
+    )
 ```
 
 ```{r}
